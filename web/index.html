@@ -65,20 +65,54 @@
         <p class="text-sm text-mist">Public path</p>
       </div>
       <p id="url-preview" class="mono mb-5 text-lime">http://localhost:4000/t/&lt;id&gt;/</p>
-      <div class="grid gap-4 md:grid-cols-3">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <label class="block text-sm">
-          <span class="mb-1 block text-mist">Local port</span>
-          <input id="port" inputmode="numeric" value="3000" autocomplete="off">
+          <span class="mb-1 block text-mist">Local port (blank = auto)</span>
+          <input id="port" inputmode="numeric" value="3000" placeholder="auto-detect" autocomplete="off">
         </label>
         <label class="block text-sm">
           <span class="mb-1 block text-mist">Custom tunnel name</span>
           <input id="name" placeholder="optional, e.g. beam1" autocomplete="off">
         </label>
         <label class="block text-sm">
+          <span class="mb-1 block text-mist">Passcode (optional)</span>
+          <input id="token" placeholder="protect for judges" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="block text-sm">
           <span class="mb-1 block text-mist">Relay URL</span>
           <input id="relay" value="http://localhost:4000" autocomplete="off" spellcheck="false">
         </label>
       </div>
+      <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <label class="block text-sm">
+          <span class="mb-1 block text-mist">Auto-expire link</span>
+          <select id="expires">
+            <option value="">No expiry</option>
+            <option value="15m">15 minutes</option>
+            <option value="30m">30 minutes</option>
+            <option value="1h">1 hour</option>
+            <option value="2h">2 hours</option>
+            <option value="6h">6 hours</option>
+            <option value="24h">24 hours</option>
+          </select>
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1 block text-mist">Demo Mode badge (optional)</span>
+          <input id="badge" placeholder="e.g. SmartQueue · Team 4" autocomplete="off">
+        </label>
+        <label class="flex items-center gap-3 self-end rounded-xl border border-white/10 bg-black/25 px-3.5 py-3 text-sm cursor-pointer">
+          <input id="readonly" type="checkbox">
+          <span>Read-only preview</span>
+        </label>
+        <label class="flex items-center gap-3 self-end rounded-xl border border-white/10 bg-black/25 px-3.5 py-3 text-sm cursor-pointer">
+          <input id="follow" type="checkbox">
+          <span>Follow presenter (<span class="mono">--follow</span>)</span>
+        </label>
+      </div>
+      <label class="mt-3 inline-flex items-center gap-2 text-sm text-mist cursor-pointer">
+        <input id="mobile-frame" type="checkbox">
+        <span>Preview link in mobile device frame (<span class="mono">?frame=mobile</span>)</span>
+      </label>
       <p id="form-hint" class="mt-3 min-h-5 text-sm text-amber"></p>
 
       <div class="mt-4 grid gap-3">
@@ -126,6 +160,44 @@
         <li class="panel px-3 py-2">CLI → localhost</li>
         <li class="panel px-3 py-2">Response → browser</li>
       </ol>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="panel p-4">
+          <h3 class="font-bold">Passcode &amp; brute-force lock</h3>
+          <p class="mt-1 text-sm text-mist">Protect judge links with <span class="mono">--token</span>; repeated bad guesses lock out automatically.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Auto-expire &amp; read-only</h3>
+          <p class="mt-1 text-sm text-mist">Close tunnels on a timer (<span class="mono">--expires 2h</span>) and block writes with <span class="mono">--read-only</span>.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">QR code &amp; auto-copy</h3>
+          <p class="mt-1 text-sm text-mist">Scan right from the terminal on mobile, with clipboard copy and auto port detection.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Live local inspector</h3>
+          <p class="mt-1 text-sm text-mist">Visit <span class="mono">localhost:4040</span> to watch judge traffic, inspect headers/bodies, replay requests, and pause live.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Streaming &amp; WebSockets</h3>
+          <p class="mt-1 text-sm text-mist">Supports SSE token streaming for AI demos plus live WebSockets for chat and real-time apps.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Pause button &amp; badge</h3>
+          <p class="mt-1 text-sm text-mist">Press <span class="mono">p</span> to show a friendly "Be right back" screen without losing your URL, plus an optional Demo badge.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Follow Presenter mode</h3>
+          <p class="mt-1 text-sm text-mist">Turn on <span class="mono">--follow</span> (or press <span class="mono">f</span>) so judges smoothly mirror your route and scroll position live.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Offline snapshot fallback</h3>
+          <p class="mt-1 text-sm text-mist">If your laptop sleeps mid-demo, judges see the last styled snapshot with an auto-reconnect banner.</p>
+        </article>
+        <article class="panel p-4">
+          <h3 class="font-bold">Device-frame preview</h3>
+          <p class="mt-1 text-sm text-mist">Add <span class="mono">?frame=mobile</span> or <span class="mono">?frame=tablet</span> to show desktop judges your app in a sleek bezel with rotate toggle.</p>
+        </article>
+      </div>
     </section>
 
     <section id="download" class="panel mt-8 p-5 sm:p-7" aria-labelledby="start-title">
