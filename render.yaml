@@ -1,0 +1,14 @@
+# Render Blueprint. Dashboard → New → Blueprint → pick this repo → Apply.
+# Rename the service if "beamport-relay" is already taken in your workspace.
+services:
+  - type: web
+    name: beamport-relay
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

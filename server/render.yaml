@@ -1,0 +1,12 @@
+# Use this file when the Render service root directory is server/ itself.
+services:
+  - type: web
+    name: beamport-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
