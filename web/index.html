@@ -3,164 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BeamPort — localhost tunnels without a custom domain</title>
-  <meta name="description" content="BeamPort is a path-based localhost tunnel. Host the relay and this page on free tiers. No wildcard DNS.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b10'/%3E%3Cpath d='M6 16h14' stroke='%23ffb020' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 10l8 6-8 6' fill='none' stroke='%23c6f25c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#090b10',
-            amber: '#ffb020',
-            lime: '#c6f25c',
-            mist: '#93a0b5'
-          },
-          fontFamily: {
-            sans: ['Outfit', 'Segoe UI', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <title>BeamPort — share localhost with a public URL</title>
+  <meta name="description" content="BeamPort gives your local server a public URL through a path-based relay. No wildcard DNS, no custom domain, no deploy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317181a'/%3E%3Cpath d='M7 16h13' stroke='%23d99a2b' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 10l8 6-8 6' fill='none' stroke='%2351764f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-sans antialiased">
-  <header class="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-    <a href="#top" class="text-lg font-bold tracking-tight">Beam<span class="text-amber">Port</span></a>
-    <div class="panel flex items-center gap-3 px-3 py-2" role="status" aria-live="polite">
-      <span id="status-dot" class="status-dot" aria-hidden="true"></span>
-      <span id="status-label" class="text-sm">Checking relay…</span>
-      <button id="recheck" class="ghost text-sm" type="button">Recheck</button>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top">Beam<span>Port</span></a>
+      <div class="status" role="status" aria-live="polite">
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+        <span id="status-label" class="status-label">Checking relay…</span>
+        <button id="recheck" class="btn btn-ghost btn-sm" type="button">Recheck</button>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="shell pb-16">
-    <section class="grid items-end gap-8 py-8 md:grid-cols-[1.3fr_0.7fr]">
-      <div>
-        <p class="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-amber">Free-tier localhost tunnel</p>
-        <h1 class="text-4xl font-bold leading-tight sm:text-5xl">A public URL for localhost, without a custom domain.</h1>
-        <p class="mt-4 max-w-xl text-lg text-mist">BeamPort publishes your local port at <span class="mono text-lime">/t/&lt;tunnel-id&gt;/</span> on an ordinary HTTPS host. Path routing means the relay can live on Render or Koyeb's free tier, and this page can live on Vercel or GitHub Pages.</p>
+  <main id="top" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Localhost tunnel</p>
+        <h1>Share your local server with one public URL.</h1>
+        <p class="lede">
+          BeamPort publishes a port on your machine at
+          <code class="mono accent">/t/&lt;tunnel-id&gt;/</code> on an ordinary HTTPS host.
+          No deploy, no source code upload, no custom domain. The person you share it with
+          opens a normal link and interacts with your live work.
+        </p>
+        <ul class="hero-points">
+          <li>Runs on free hosting tiers — Render, Koyeb, Vercel, GitHub Pages.</li>
+          <li>Your app stays on 127.0.0.1; only requested bytes travel the tunnel.</li>
+          <li>Links, styles, images, and fonts are rewritten so the page renders whole.</li>
+        </ul>
       </div>
-      <div class="panel p-4 font-mono text-sm leading-7">
-        <p class="text-mist">public</p>
-        <p class="text-lime">https://relay.example/t/beam1/</p>
-        <p class="mt-3 text-mist">live</p>
-        <p>GET / <span class="text-lime">200</span> <span class="text-mist">14ms</span></p>
-        <p>GET /style.css <span class="text-lime">200</span> <span class="text-mist">4ms</span></p>
-      </div>
+      <aside class="card hero-card" aria-label="Example tunnel session">
+        <p class="card-caption">Public URL</p>
+        <p class="mono card-url">https://relay.example/t/beam1/</p>
+        <div class="card-sep"></div>
+        <p class="card-caption">Requests forwarded to your machine</p>
+        <pre class="mono card-log">GET /                    200   14ms
+GET /style.css           200    4ms
+GET /app.js              200    3ms
+POST /api/submit         200   22ms</pre>
+      </aside>
     </section>
 
-    <section class="panel p-5 sm:p-7" aria-labelledby="builder-title">
-      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 id="builder-title" class="text-2xl font-bold">Command builder</h2>
-          <p class="text-mist">The commands update as you type. Copy one into a terminal where the CLI is installed.</p>
-        </div>
-        <p class="text-sm text-mist">Public path</p>
+    <section class="section" aria-labelledby="builder-title">
+      <div class="section-head">
+        <h2 id="builder-title">Build your command</h2>
+        <p>The commands update as you type. Copy one into a terminal where the CLI is installed.</p>
       </div>
-      <p id="url-preview" class="mono mb-5 text-lime">http://localhost:4000/t/&lt;id&gt;/</p>
-      <div class="grid gap-4 md:grid-cols-3">
-        <label class="block text-sm">
-          <span class="mb-1 block text-mist">Local port</span>
+
+      <p id="url-preview" class="mono preview">http://localhost:4000/t/&lt;id&gt;/</p>
+
+      <div class="fields">
+        <label class="field">
+          <span>Local port</span>
           <input id="port" inputmode="numeric" value="3000" autocomplete="off">
         </label>
-        <label class="block text-sm">
-          <span class="mb-1 block text-mist">Custom tunnel name</span>
-          <input id="name" placeholder="optional, e.g. beam1" autocomplete="off">
+        <label class="field">
+          <span>Tunnel name <em>optional</em></span>
+          <input id="name" placeholder="e.g. beam1" autocomplete="off">
         </label>
-        <label class="block text-sm">
-          <span class="mb-1 block text-mist">Relay URL</span>
+        <label class="field">
+          <span>Relay URL</span>
           <input id="relay" value="http://localhost:4000" autocomplete="off" spellcheck="false">
         </label>
       </div>
-      <p id="form-hint" class="mt-3 min-h-5 text-sm text-amber"></p>
+      <p id="form-hint" class="hint" aria-live="polite"></p>
 
-      <div class="mt-4 grid gap-3">
-        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
-          <div class="mb-2 flex items-center justify-between gap-3">
-            <p class="text-sm text-mist">After <span class="mono">npm publish</span> of the CLI package</p>
-            <button id="copy-npx" class="copy" type="button">Copy</button>
+      <div class="commands">
+        <div class="card command-card">
+          <div class="command-head">
+            <p>Published CLI package</p>
+            <button id="copy-npx" class="btn btn-sm" type="button">Copy</button>
           </div>
-          <pre id="cmd-npx" class="command mono text-sm">npx beamport --port 3000</pre>
+          <pre id="cmd-npx" class="mono command">npx beamport --port 3000</pre>
         </div>
-        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
-          <div class="mb-2 flex items-center justify-between gap-3">
-            <p class="text-sm text-mist">From a checkout of this repo</p>
-            <button id="copy-node" class="copy" type="button">Copy</button>
+        <div class="card command-card">
+          <div class="command-head">
+            <p>From a checkout of this repo</p>
+            <button id="copy-node" class="btn btn-sm" type="button">Copy</button>
           </div>
-          <pre id="cmd-node" class="command mono text-sm">node cli/bin/beamport.js --port 3000</pre>
+          <pre id="cmd-node" class="mono command">node cli/bin/beamport.js --port 3000</pre>
         </div>
       </div>
     </section>
 
-    <section class="mt-8" aria-labelledby="how-title">
-      <h2 id="how-title" class="text-2xl font-bold">How a request moves</h2>
-      <p class="mt-2 max-w-2xl text-mist">The CLI keeps a WebSocket open to the relay. Visitors only talk HTTP to the relay. The relay asks your machine to perform the localhost request and returns the bytes.</p>
-      <div class="mt-5 grid gap-4 md:grid-cols-3">
-        <article class="panel p-5">
-          <div class="step-index">1</div>
-          <h3 class="mt-3 text-lg font-bold">Your app stays local</h3>
-          <p class="mt-2 text-sm text-mist">Run the site on 127.0.0.1. Nothing is uploaded. The CLI only dials that port when a visitor arrives.</p>
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How a request moves</h2>
+        <p>A visitor never connects to your machine. The CLI holds one outbound socket and performs each localhost request on demand.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <p class="step-num">01</p>
+          <h3>Your app stays local</h3>
+          <p>Run the site on 127.0.0.1 as usual. Nothing is uploaded; the CLI dials that port only when a visitor arrives.</p>
         </article>
-        <article class="panel p-5">
-          <div class="step-index">2</div>
-          <h3 class="mt-3 text-lg font-bold">The CLI holds the socket</h3>
-          <p class="mt-2 text-sm text-mist">It registers a tunnel id, answers a heartbeat every 25 seconds, and base64-encodes response bodies so images and fonts stay intact.</p>
+        <article class="step">
+          <p class="step-num">02</p>
+          <h3>The CLI holds the socket</h3>
+          <p>It registers a tunnel id, answers a heartbeat every 25 seconds, and carries response bodies as base64 so binaries stay intact.</p>
         </article>
-        <article class="panel p-5">
-          <div class="step-index">3</div>
-          <h3 class="mt-3 text-lg font-bold">The relay publishes a path</h3>
-          <p class="mt-2 text-sm text-mist">Visitors open <span class="mono">/t/&lt;id&gt;/</span>. HTML root-relative links are rewritten onto that prefix, so CSS, JS, and images load.</p>
+        <article class="step">
+          <p class="step-num">03</p>
+          <h3>The relay publishes a path</h3>
+          <p>Visitors open <code class="mono">/t/&lt;id&gt;/</code>. Root-relative URLs are rewritten onto that prefix, so CSS, JS, and images load.</p>
         </article>
       </div>
-      <div class="beam mt-4" aria-hidden="true"></div>
-      <ol class="mt-4 grid gap-2 text-sm text-mist md:grid-cols-4">
-        <li class="panel px-3 py-2">Browser → relay</li>
-        <li class="panel px-3 py-2">Relay → WebSocket</li>
-        <li class="panel px-3 py-2">CLI → localhost</li>
-        <li class="panel px-3 py-2">Response → browser</li>
-      </ol>
+      <p class="flow mono">browser&nbsp;&nbsp;&rarr;&nbsp;&nbsp;relay /t/&lt;id&gt;&nbsp;&nbsp;&rarr;&nbsp;&nbsp;WebSocket&nbsp;&nbsp;&rarr;&nbsp;&nbsp;CLI&nbsp;&nbsp;&rarr;&nbsp;&nbsp;127.0.0.1:&lt;port&gt;</p>
     </section>
 
-    <section id="download" class="panel mt-8 p-5 sm:p-7" aria-labelledby="start-title">
-      <h2 id="start-title" class="text-2xl font-bold">Quickstart</h2>
-      <ol class="mt-4 grid gap-4 md:grid-cols-3">
+    <section class="section" id="download" aria-labelledby="start-title">
+      <div class="section-head">
+        <h2 id="start-title">Quickstart</h2>
+        <p>Three terminals: the relay, your app, and the tunnel.</p>
+      </div>
+      <ol class="quick">
         <li>
-          <p class="font-bold">1. Start the relay</p>
-          <pre class="command mono mt-2 text-sm text-mist">cd server
+          <p class="quick-title">Start the relay</p>
+          <pre class="mono command dim">cd server
 npm install
 npm start</pre>
         </li>
         <li>
-          <p class="font-bold">2. Start your app</p>
-          <p class="mt-2 text-sm text-mist">Anything on a local port. The examples use 3000.</p>
+          <p class="quick-title">Start your app</p>
+          <p class="quick-note">Anything listening on a local port. The examples use 3000.</p>
         </li>
         <li>
-          <p class="font-bold">3. Open the tunnel</p>
-          <pre class="command mono mt-2 text-sm text-mist">cd cli
+          <p class="quick-title">Open the tunnel</p>
+          <pre class="mono command dim">cd cli
 npm install
 node bin/beamport.js --port 3000</pre>
         </li>
       </ol>
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label class="block flex-1 text-sm">
-          <span class="mb-1 block text-mist">GitHub repo for the ZIP</span>
+      <div class="zip-row">
+        <label class="field zip-field">
+          <span>GitHub repo for the ZIP</span>
           <input id="repo" placeholder="owner/beamport" autocomplete="off" spellcheck="false">
         </label>
-        <a id="zip-link" class="copy inline-flex items-center justify-center px-4 py-3 text-center no-underline" href="#download">Add owner/repo for a ZIP link</a>
+        <a id="zip-link" class="btn" href="#download">Add owner/repo for a ZIP link</a>
       </div>
-      <p class="mt-3 text-sm text-mist">On GitHub, Code → Download ZIP is the same archive. Unzip, then run the commands above. <span class="mono">npx beamport</span> works after you publish the <span class="mono">cli</span> package to npm. Until then, use <span class="mono">node cli/bin/beamport.js</span>.</p>
+      <p class="hint wide">
+        On GitHub, Code → Download ZIP is the same archive. <span class="mono">npx beamport</span> works once
+        the <span class="mono">cli</span> package is published to npm; until then use
+        <span class="mono">node cli/bin/beamport.js</span>.
+      </p>
     </section>
   </main>
 
-  <footer class="shell border-t border-white/10 py-6 text-sm text-mist">
-    <p>BeamPort forwards only to 127.0.0.1. A tunnel URL is public on a shared relay, so don't put private admin tools on it.</p>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>BeamPort forwards only to 127.0.0.1. A tunnel URL is public on a shared relay, so keep private admin tools off it.</p>
+    </div>
   </footer>
   <script src="app.js"></script>
 </body>

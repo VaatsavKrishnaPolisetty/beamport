@@ -81,9 +81,25 @@ function rewriteHtml(html, tunnelId) {
   return out;
 }
 
+function rewriteCss(css, tunnelId) {
+  const prefix = `/t/${tunnelId}`;
+  let out = String(css).replace(/url\(\s*(['"]?)(\/[^'")]+)\1\s*\)/gi, (match, quote, url) => {
+    const next = rewriteRootUrl(url, prefix);
+    if (next === url) return match;
+    return `url(${quote}${next}${quote})`;
+  });
+  out = out.replace(/(@import\s+)(["'])(\/[^"']+)\2/gi, (match, at, quote, url) => {
+    const next = rewriteRootUrl(url, prefix);
+    if (next === url) return match;
+    return `${at}${quote}${next}${quote}`;
+  });
+  return out;
+}
+
 module.exports = {
   rewriteRootUrl,
   rewriteLocation,
   rewriteCookie,
   rewriteHtml,
+  rewriteCss,
 };

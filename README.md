@@ -6,7 +6,7 @@ Path-based localhost tunnels. Visitors open `https://<relay-host>/t/<tunnel-id>/
 browser  --HTTP-->  relay /t/<id>/...  --WebSocket-->  CLI  --HTTP-->  127.0.0.1:<port>
 ```
 
-The CLI speaks only to `127.0.0.1`. Response bodies travel as base64 so images, fonts, and other binary files stay intact. HTML responses get root-relative `href`, `src`, `action`, and CSS `url()` values rewritten onto `/t/<id>/`.
+The CLI speaks only to `127.0.0.1`. Response bodies travel as base64 so images, fonts, and other binary files stay intact. HTML responses get root-relative `href`, `src`, `action`, `srcset`, and CSS `url()` values rewritten onto `/t/<id>/`, and external stylesheets get the same `url()` and `@import` rewriting.
 
 ## Run locally (three terminals)
 

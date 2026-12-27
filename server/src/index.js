@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const { WebSocketServer, WebSocket } = require('ws');
-const { rewriteHtml, rewriteLocation, rewriteCookie } = require('./rewrite');
+const { rewriteHtml, rewriteCss, rewriteLocation, rewriteCookie } = require('./rewrite');
 
 const PORT = Number(process.env.PORT) || 4000;
 const MAX_TUNNELS = 200;
@@ -334,8 +334,13 @@ async function proxyTunnel(req, res, parsed) {
 
     const headers = { ...(responseMsg.headers || {}) };
     const type = contentTypeOf(headers);
-    if (type.includes('text/html') && body.length && !isGzip(body)) {
-      body = Buffer.from(rewriteHtml(body.toString('utf8'), parsed.tunnelId));
+    const rewritable =
+      (type.includes('text/html') || type.includes('text/css')) && body.length && !isGzip(body);
+    if (rewritable) {
+      const text = body.toString('utf8');
+      body = Buffer.from(
+        type.includes('text/html') ? rewriteHtml(text, parsed.tunnelId) : rewriteCss(text, parsed.tunnelId),
+      );
       for (const key of Object.keys(headers)) {
         const lower = key.toLowerCase();
         if (lower === 'content-encoding' || lower === 'content-length') delete headers[key];
